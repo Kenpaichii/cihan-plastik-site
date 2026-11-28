@@ -310,8 +310,8 @@ if (heroImg && !reduce) {
 
 // Ziyaretçi istatistiği (Google Analytics 4). Kimlik boşsa hiçbir şey yüklenmez.
 (() => {
-  const GA_ID = "";
-  if (!GA_ID || !/^G-[A-Z0-9]+$/.test(GA_ID) || location.protocol !== "https:") return;
+  const GA_ID = "G-B6QYYSCQ0K";
+  if (!GA_ID || !/^G-[A-Z0-9]+$/.test(GA_ID) || !/(^|\.)cihanplastik\.tr$/.test(location.hostname)) return;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
   gtag("js", new Date());
