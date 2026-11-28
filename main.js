@@ -307,3 +307,29 @@ if (heroImg && !reduce) {
   window.addEventListener("resize", upd);
   upd();
 })();
+
+// Ziyaretçi istatistiği (Google Analytics 4). Kimlik boşsa hiçbir şey yüklenmez.
+(() => {
+  const GA_ID = "";
+  if (!GA_ID || !/^G-[A-Z0-9]+$/.test(GA_ID) || location.protocol !== "https:") return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag("js", new Date());
+  gtag("config", GA_ID, { anonymize_ip: true });
+  const s = document.createElement("script");
+  s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+  document.head.appendChild(s);
+  // Tıklamalar: WhatsApp, telefon, yol tarifi
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a");
+    if (!a) return;
+    if (a.hasAttribute("data-wa") || /wa\.me/.test(a.href)) {
+      const kart = a.closest("[data-id]");
+      gtag("event", "whatsapp_tikla", { yer: kart ? kart.dataset.id : (a.className || "genel") });
+    } else if (a.href.startsWith("tel:")) {
+      gtag("event", "telefon_tikla", { numara: a.href.slice(4) });
+    } else if (/google\.com\/maps\/dir/.test(a.href)) {
+      gtag("event", "yol_tarifi_tikla");
+    }
+  }, { capture: true });
+})();
