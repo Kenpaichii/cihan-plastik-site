@@ -312,6 +312,14 @@ if (heroImg && !reduce) {
 (() => {
   const GA_ID = "G-B6QYYSCQ0K";
   if (!GA_ID || !/^G-[A-Z0-9]+$/.test(GA_ID) || !/(^|\.)cihanplastik\.tr$/.test(location.hostname)) return;
+  // Site sahibinin cihazları sayılmasın: bir kez ?sahip=1 ile girilince bu cihaz hatırlanır (?sahip=0 geri alır)
+  try {
+    const q = new URLSearchParams(location.search).get("sahip");
+    if (q === "1") localStorage.setItem("cp_sahip", "1");
+    if (q === "0") localStorage.removeItem("cp_sahip");
+    if (q !== null) history.replaceState(null, "", location.pathname + location.hash);
+    if (localStorage.getItem("cp_sahip") === "1") return;
+  } catch (e) {}
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
   gtag("js", new Date());
