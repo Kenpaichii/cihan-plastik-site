@@ -256,7 +256,7 @@ dd a:hover { color: var(--gold); }
 @media (max-width: 860px) {
   .topbar nav { display: none; }
   .brand { font-size: .72rem; letter-spacing: .4em; margin: 0 auto; }
-  .hero { grid-template-columns: 1fr; padding-top: 6rem; gap: 2.2rem; text-align: center; }
+  .hero { grid-template-columns: 1fr; padding-top: 8.5rem; gap: 2.2rem; text-align: center; }
   .hero-text { margin: 0 auto; }
   .lead { margin-left: auto; margin-right: auto; }
   .hero .cta-row { justify-content: center; }

@@ -271,7 +271,7 @@ if (heroImg && !reduce) {
     // Üst barın altına giren kısım yumuşakça kaybolsun (yazı logonun arkasında görünmesin)
     const hb = bar.getBoundingClientRect().bottom;
     const off = hb - ht.getBoundingClientRect().top;
-    if (off > -80) {
+    if (window.scrollY > 0 && off > -80) {
       const m = `linear-gradient(to bottom, transparent ${Math.max(0, off).toFixed(0)}px, #000 ${(Math.max(0, off) + 80).toFixed(0)}px)`;
       ht.style.webkitMaskImage = m; ht.style.maskImage = m;
     } else if (ht.style.maskImage) { ht.style.webkitMaskImage = ""; ht.style.maskImage = ""; }
