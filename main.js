@@ -271,8 +271,9 @@ if (heroImg && !reduce) {
     // Üst barın altına giren kısım yumuşakça kaybolsun (yazı logonun arkasında görünmesin)
     const hb = bar.getBoundingClientRect().bottom;
     const off = hb - ht.getBoundingClientRect().top;
-    if (window.scrollY > 0 && off > -80) {
-      const m = `linear-gradient(to bottom, transparent ${Math.max(0, off).toFixed(0)}px, #000 ${(Math.max(0, off) + 80).toFixed(0)}px)`;
+    // Geçiş bandı yazının üstünden başlar ve kaydırdıkça kesintisiz ilerler (ani kararma yok)
+    if (off > -70) {
+      const m = `linear-gradient(to bottom, transparent ${(off - 30).toFixed(0)}px, #000 ${(off + 70).toFixed(0)}px)`;
       ht.style.webkitMaskImage = m; ht.style.maskImage = m;
     } else if (ht.style.maskImage) { ht.style.webkitMaskImage = ""; ht.style.maskImage = ""; }
     tick = false;
