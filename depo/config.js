@@ -1,0 +1,1 @@
+window.FIREBASE_CONFIG = {apiKey:"AIzaSyA2bqa-3knq58JPt2nq7aC5GLCcDB7ViIY",authDomain:"cihan-plastik.firebaseapp.com",projectId:"cihan-plastik",storageBucket:"cihan-plastik.firebasestorage.app",messagingSenderId:"681225304536",appId:"1:681225304536:web:edded97dd192e9b6305aad"};
